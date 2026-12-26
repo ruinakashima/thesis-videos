@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卒業論文の動画</title>
+<meta name="claude:search" content="卒業論文に載せた，ヒューマノイドロボットのシミュレーションの動画をまとめたページ。章ごとに，その場旋回，速い歩行，階段を上る動き，上り始めの判断の比べの動画を並べ，それぞれに条件と結果の短い説明を付けている。白地に青い見出しの，落ち着いた資料のような見た目。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#15191f,#e8ebef);--sub:light-dark(#5a6470,#a3adb8);--line:light-dark(#dde2e8,#2a3038);--acc:light-dark(#1d4fb8,#7aa5ff);--band:light-dark(#f2f5f9,#181c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:40px 0 26px;border-bottom:1px solid var(--line)}
+header p.k{margin:0 0 6px;color:var(--acc);font-weight:700;font-size:14px}
+header h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.2}
+header p.t{margin:12px 0 0;font-size:17px}
+header p.n{margin:14px 0 0;color:var(--sub);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;padding:6px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);color:var(--acc)}
+</style>
+<header>
+  <div class="wrap">
+    <p class="k">卒業論文の動画</p>
+    <h1>参照歩容を学習で補正するヒューマノイドロボットの移動動作の獲得と実機に向けた確認</h1>
+    <p class="t">論文の第 3〜6 章の結果を，動画で見られるようにまとめたページです．</p>
+    <p class="n">どの動画もシミュレーションです（実機では動かしていません）．OpenHRP3 は実機の制御ソフトを含むシミュレータ，Isaac Lab は学習に使ったシミュレータです．</p>
+  </div>
+</header>
+<nav aria-label="章"><div class="wrap">
+  <a href="#ch3">第 3 章　その場旋回</a><a href="#ch4">第 4 章　速い歩行</a><a href="#ch5">第 5 章　階段を上る</a><a href="#ch6">第 6 章　上り始めの判断</a>
+</div></nav>
+
+<style>
+section{padding:38px 0 10px;border-bottom:1px solid var(--line)}
+section h2{margin:0;font-size:clamp(22px,3.6vw,30px);line-height:1.3}
+section h2 span{color:var(--acc);margin-right:.5em}
+section p.lead{margin:10px 0 0;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;margin:22px 0 28px}
+figure{margin:0}
+video{display:block;width:100%;height:auto;background:#000;border-radius:6px}
+figcaption{margin-top:10px;font-size:15px;line-height:1.7}
+figcaption b{display:block;font-size:16px;margin-bottom:2px}
+figcaption .m{color:var(--sub);font-size:14px}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:4px 7px;border-radius:4px;background:var(--band);color:var(--sub);margin-right:6px;vertical-align:2px}
+</style>
+
+<section id="ch3"><div class="wrap">
+  <h2><span>第 3 章</span>その場旋回</h2>
+  <p class="lead">参照歩容（前進の歩行の 1 周期の関節角）に，学習した補正を足してその場で旋回します．学習した方策を，実機の制御ソフトを含む OpenHRP3 で動かしました．比べるために，モデルに基づく歩行の制御（CPwalk）だけで同じ指令を与えた走行も載せます．</p>
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" poster="posters/ch3_turning_proposed.jpg"><source src="videos/ch3_turning_proposed.mp4" type="video/mp4"></video>
+      <figcaption><b>提案法（参照歩容＋学習した補正）</b><span class="tag">OpenHRP3</span><span class="tag">3 分 21 秒</span><br>指令は，止まる → 左に旋回（0.10 rad/s）→ 右に旋回 → 前進（0.06 m/s）→ 前進しながら旋回，の順です．<br><span class="m">OpenHRP3 の画面を録画し，3D の表示の部分だけを切り出しています．</span></figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" poster="posters/ch3_turning_cpwalk.jpg"><source src="videos/ch3_turning_cpwalk.mp4" type="video/mp4"></video>
+      <figcaption><b>比べる例：CPwalk だけ</b><span class="tag">OpenHRP3</span><span class="tag">1 分 11 秒</span><br>提案法と同じ指令の並びを与えました．この走行では，左から右への旋回に切り替えて約 5 秒後に倒れました．</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="ch4"><div class="wrap">
+  <h2><span>第 4 章</span>速い歩行</h2>
+  <p class="lead">前進の速さを段階的に上げて学習しました．OpenHRP3 で歩けた中で一番速い，0.30 m/s の指令の歩行です．</p>
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" poster="posters/ch4_walking_030.jpg"><source src="videos/ch4_walking_030.mp4" type="video/mp4"></video>
+      <figcaption><b>0.30 m/s の歩行の方策</b><span class="tag">OpenHRP3</span><span class="tag">1 分 20 秒</span><br>止まる（5 s）→ 前進（0.30 m/s で 60 s）→ 止まる（5 s）．前進の速さは 0.283 m/s でした．</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="ch5"><div class="wrap">
+  <h2><span>第 5 章</span>階段を上る</h2>
+  <p class="lead">平地の歩行の参照歩容と，1 段を上る参照歩容を，段の手前で切り替えて 5 段の階段を上ります．動画の方策（教師）は，段の位置と高さを正しい値で見ています．どれも評価で上り切った回のうち，上り切るまでの時間がその高さで中央値の回です．</p>
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" poster="posters/ch5_teacher_05cm.jpg"><source src="videos/ch5_teacher_05cm.mp4" type="video/mp4"></video>
+      <figcaption><b>段の高さ 5 cm</b><span class="tag">Isaac Lab</span><span class="tag">34 秒</span></figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" poster="posters/ch5_teacher_10cm.jpg"><source src="videos/ch5_teacher_10cm.mp4" type="video/mp4"></video>
+      <figcaption><b>段の高さ 10 cm</b><span class="tag">Isaac Lab</span><span class="tag">35 秒</span><br><span class="m">論文の Fig. 5.2 の連続写真は，この動画から取りました．</span></figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" poster="posters/ch5_teacher_15cm.jpg"><source src="videos/ch5_teacher_15cm.mp4" type="video/mp4"></video>
+      <figcaption><b>段の高さ 15 cm</b><span class="tag">Isaac Lab</span><span class="tag">38 秒</span></figcaption>
+    </figure>
+  </div>
+  <p class="lead" style="margin-bottom:28px;font-size:15px;color:var(--sub)">画面の上の帯は，今使っている参照歩容（前進の歩行か，何段目を上る参照歩容か）を示します．</p>
+</div></section>
+
+<section id="ch6"><div class="wrap">
+  <h2><span>第 6 章</span>上り始めの判断</h2>
+  <p class="lead">センサの値だけを使う方策（生徒）で，上り始めの判断を 2 通りにして比べました．同じ生徒・同じ地形・同じ乱数で，段の高さは 10 cm です．</p>
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" poster="posters/ch6_student_decision_10cm.jpg"><source src="videos/ch6_student_decision_10cm.mp4" type="video/mp4"></video>
+      <figcaption><b>左：元の判断　右：先に決める判断</b><span class="tag">Isaac Lab</span><span class="tag">34 秒</span><br>元の判断では，1 段目を上り始められずに待ち続けました（この回は 75 秒で時間切れ）．先に決める判断（段の角から 0.45 m の所で上り始めを決める）では，31.4 秒で上り切りました．左下の四角は，生徒が見ている足元の高さ地図です．</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<style>
+footer{padding:22px 0 40px;color:var(--sub);font-size:13px}
+</style>
+<footer><div class="wrap">動画は論文の補足です．条件や数値の詳しい説明は論文の各章を見てください．</div></footer>
+
+<script>
+{
+  const go = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el) el.scrollIntoView();
+  };
+  addEventListener("load", go);
+  addEventListener("hashchange", go);
+}
+</script>
+</body>
+</html>
